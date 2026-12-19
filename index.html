@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو مطاعم ومطابخ ميز الرياض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4B245D;--g:#D99432;--bg:#FAF7F2;--card:#fff;--ink:#2a1b33;--mute:#7b6d82;--line:#ece4ee;--bar:0px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.demo{position:sticky;top:0;z-index:30;background:var(--g);color:#2a1700;text-align:center;font-weight:700;font-size:13px;padding:6px 10px}
+header{background:var(--p);color:#fff;padding:28px 20px 22px;text-align:center;border-bottom:4px solid var(--g)}
+header h1{font-size:26px;font-weight:800;line-height:1.3}
+header p{margin-top:6px;color:#f0d9aa;font-size:15px;letter-spacing:.3px}
+nav{position:sticky;top:var(--bar);z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:8px 16px;border-radius:99px;border:1.5px solid var(--p);color:var(--p);font-weight:700;font-size:14px}
+nav button.on{background:var(--p);color:#fff}
+main{max-width:720px;margin:0 auto;padding:0 14px}
+section{padding-top:22px;scroll-margin-top:calc(var(--bar) + 64px)}
+section h2{font-size:21px;font-weight:800;color:var(--p);padding-bottom:6px;border-bottom:2px solid var(--g);display:inline-block}
+.item{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);width:100%;text-align:right}
+.info{flex:1;min-width:0}
+.nm{font-weight:700;font-size:16.5px;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;font-size:13px;color:var(--mute)}
+.kcal{background:#f3ebf6;color:var(--p);border-radius:6px;padding:1px 8px;font-weight:500}
+.pr{font-weight:800;color:var(--p);white-space:nowrap}
+.pr small{font-weight:500;color:var(--mute);font-size:12px}
+.add{flex:none;width:38px;height:38px;border-radius:50%;background:var(--g);color:#2a1700;font-size:24px;font-weight:700;line-height:1;display:grid;place-items:center}
+.add:active{transform:scale(.92)}
+#bar{position:fixed;inset:auto 0 0 0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%);display:none}
+#bar button{width:100%;max-width:720px;margin:auto;display:flex;justify-content:space-between;align-items:center;background:var(--p);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(75,36,93,.35)}
+#bar b{background:var(--g);color:#2a1700;border-radius:99px;padding:0 10px;margin-inline-end:8px}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(30,10,40,.55);display:none;align-items:flex-end;justify-content:center}
+#ov.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h3{font-size:19px;color:var(--p);font-weight:800;margin-bottom:4px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.x{font-size:26px;color:var(--mute);width:36px;height:36px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer;font-weight:500}
+.opt:has(input:checked){border-color:var(--p);background:#f7f0fa}
+.opt input{accent-color:var(--p);width:18px;height:18px}
+.opt span:last-child{margin-inline-start:auto;font-weight:800;color:var(--p)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--p);color:var(--p);font-size:19px;font-weight:700;line-height:1}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.cta{width:100%;margin-top:16px;background:var(--p);color:#fff;border-radius:12px;padding:14px;font-weight:800;font-size:16px}
+.cta.wa{background:#1a9f4b}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .info small{display:block;color:var(--mute);font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
+.seg label{border:1.5px solid var(--line);border-radius:12px;padding:11px;text-align:center;font-weight:700;cursor:pointer}
+.seg label:has(input:checked){background:var(--p);border-color:var(--p);color:#fff}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:focus-visible){outline:3px solid var(--g)}
+.f{display:block;margin-top:12px;font-weight:700;font-size:14px}
+.f input,.f textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-weight:400;background:#fff}
+.row{display:flex;gap:8px}
+.row button{flex:none;background:var(--g);color:#2a1700;border-radius:10px;padding:0 16px;margin-top:5px;font-weight:700}
+.msg{font-size:13px;margin-top:5px;min-height:18px}
+.ok{color:#1a7f3b}.bad{color:#b3261e}
+.tot{margin-top:14px;padding-top:10px;border-top:2px dashed var(--line);display:grid;gap:4px}
+.tot div{display:flex;justify-content:space-between}
+.tot .grand{font-size:19px;font-weight:800;color:var(--p)}
+.empty{text-align:center;color:var(--mute);padding:28px 0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:26px 14px}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden></div>
+<header><h1 id="name"></h1><p id="tag"></p></header>
+<nav id="nav" aria-label="الأقسام"></nav>
+<main id="menu"></main>
+<footer id="foot"></footer>
+<div id="bar"><button id="barBtn" aria-label="فتح السلة"><span>عرض السلة <b id="cnt">0</b></span><span id="barTot"></span></button></div>
+<div id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ===== إعدادات المطعم: عدّل هذا الكائن فقط لأي مطعم آخر ===== */
+const STORE_CONFIG = {
+  name: "مطاعم ومطابخ ميز الرياض",
+  tagline: "متعة التذوق — مندي • مظبي • مضغوط • حاشي",
+  colors: { primary: "#4B245D", accent: "#D99432", background: "#FAF7F2" },
+  whatsapp: "9665xxxxxxxx",          // رقم الواتساب بصيغة دولية بدون + أو أصفار
+  isDemo: true,                       // يظهر شريط المعاينة التجريبية
+  demoText: "نسخة معاينة تجريبية — للعرض فقط",
+  currency: "ريال",
+  discountCodes: { M10: 10 },         // الكود: نسبة الخصم %
+  orderTypes: ["استلام من الفرع", "توصيل"],
+  categories: [
+    { id: "meat", name: "اللحوم", items: [
+      { name: "نفر مضغوط حاشي", price: 62, kcal: 865 },
+      { name: "لحم برمة", price: 92, kcal: 402 },
+      { name: "نفر لحم حاشي مكموت", kcal: 1117, variants: [
+        { label: "مع رز بيشاور أو مندي", price: 62 }, { label: "مع رز شعبي", price: 60 } ] }
+    ]},
+    { id: "chicken", name: "الدجاج", items: [
+      { name: "نصف حبة دجاج مندي", kcal: 1024, variants: "RICE24" },
+      { name: "نصف حبة دجاج مظبي", kcal: 1150, variants: "RICE24" },
+      { name: "نصف حبة دجاج على الفحم", kcal: 1425, variants: "RICE24" },
+      { name: "نصف حبة دجاج مضغوط", price: 24, kcal: 1200 },
+      { name: "دجاج شواية سادة", price: 32, kcal: 2000 },
+      { name: "حبة دجاج مقلوبة", price: 50, kcal: 1354 }
+    ]},
+    { id: "rice", name: "الرز", items: [
+      { name: "رز بيشاور", price: 10, kcal: 1516 },
+      { name: "رز مندي", price: 10, kcal: 1408 },
+      { name: "رز المثلوثة", price: 11 },
+      { name: "رز شعبي", price: 9 }
+    ]},
+    { id: "sides", name: "السلطات والمقبلات", items: [
+      { name: "حمص", variants: "SIZES" }, { name: "متبل", variants: "SIZES" },
+      { name: "تبولة", variants: "SIZES" }, { name: "ورق عنب", variants: "SIZES" },
+      { name: "سلطة الفواكه", price: 10 }
+    ]},
+    { id: "sweets", name: "الحلويات", items: [
+      { name: "كنافة بالقشطة", price: 9, kcal: 395 },
+      { name: "كنافة جبن", price: 12, kcal: 403 },
+      { name: "حلا أم علي", price: 9, kcal: 464 }
+    ]}
+  ]
+};
+/* مجموعات خيارات مشتركة لتقليل التكرار */
+const PRESETS = {
+  RICE24: [{ label: "مع رز بيشاور أو مندي", price: 24 }, { label: "مع رز شعبي", price: 23 }],
+  SIZES: [{ label: "صغير", price: 9 }, { label: "وسط", price: 17 }, { label: "كبير", price: 23 }, { label: "عائلي", price: 34 }]
+};
+/* ===== نهاية الإعدادات ===== */
+
+const C = STORE_CONFIG, $ = id => document.getElementById(id);
+const cur = C.currency;
+let cart = [], orderType = 0, discount = { code: "", pct: 0 }, notes = "";
+const money = n => `${n.toLocaleString("ar-SA")} ${cur}`;
+const num = n => n.toLocaleString("ar-SA");
+const root = document.documentElement.style;
+root.setProperty("--p", C.colors.primary); root.setProperty("--g", C.colors.accent); root.setProperty("--bg", C.colors.background);
+
+C.categories.forEach(c => c.items.forEach((it, i) => {
+  it.id = c.id + i;
+  if (typeof it.variants === "string") it.variants = PRESETS[it.variants];
+}));
+const allItems = C.categories.flatMap(c => c.items);
+
+/* الهيدر والشريط التجريبي */
+$("name").textContent = C.name; $("tag").textContent = C.tagline; document.title = "منيو " + C.name;
+$("foot").textContent = C.name;
+if (C.isDemo) { $("demo").hidden = false; $("demo").textContent = C.demoText; root.setProperty("--bar", $("demo").offsetHeight + "px"); }
+
+/* بناء القائمة */
+$("nav").innerHTML = C.categories.map(c => `<button data-go="${c.id}">${c.name}</button>`).join("");
+$("menu").innerHTML = C.categories.map(c => `<section id="${c.id}"><h2>${c.name}</h2>${c.items.map(it => {
+  const from = it.variants ? Math.min(...it.variants.map(v => v.price)) : it.price;
+  return `<button class="item" data-id="${it.id}"><div class="info"><div class="nm">${it.name}</div>
+  <div class="meta">${it.kcal ? `<span class="kcal">${num(it.kcal)} سعرة</span>` : ""}${it.variants ? `<span>${num(it.variants.length)} خيارات</span>` : ""}</div></div>
+  <div class="pr">${it.variants ? "<small>من</small> " : ""}${num(from)} <small>${cur}</small></div><span class="add" aria-hidden="true">+</span></button>`;
+}).join("")}</section>`).join("");
+
+$("nav").onclick = e => { const b = e.target.closest("[data-go]"); if (b) $(b.dataset.go).scrollIntoView({ behavior: "smooth" }); };
+const secs = [...document.querySelectorAll("section")];
+addEventListener("scroll", () => {
+  const y = innerHeight * .3; let cur_ = secs[0];
+  secs.forEach(s => { if (s.getBoundingClientRect().top < y) cur_ = s; });
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === cur_.id));
+}, { passive: true });
+dispatchEvent(new Event("scroll"));
+
+$("menu").onclick = e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  const it = allItems.find(i => i.id === b.dataset.id);
+  it.variants ? openVariant(it) : (addToCart(it, null, 1), flash());
+};
+
+/* السلة */
+const subtotal = () => cart.reduce((s, l) => s + l.price * l.qty, 0);
+const discAmt = () => Math.round(subtotal() * discount.pct) / 100;
+const total = () => subtotal() - discAmt();
+function addToCart(it, v, qty) {
+  const key = it.id + "|" + (v ? v.label : "");
+  const ex = cart.find(l => l.key === key);
+  ex ? ex.qty += qty : cart.push({ key, name: it.name, variant: v ? v.label : "", price: v ? v.price : it.price, qty });
+  refresh();
+}
+function refresh() {
+  const n = cart.reduce((s, l) => s + l.qty, 0);
+  $("bar").style.display = n ? "block" : "none";
+  $("cnt").textContent = num(n); $("barTot").textContent = money(total());
+}
+function flash() { const b = $("barBtn"); b.animate([{ transform: "scale(1.04)" }, { transform: "scale(1)" }], 180); }
+const open = html => { $("sheet").innerHTML = html; $("ov").classList.add("open"); };
+const close = () => $("ov").classList.remove("open");
+$("ov").onclick = e => { if (e.target.id === "ov" || e.target.closest("[data-close]")) close(); };
+addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+/* نافذة اختيار الخيار */
+function openVariant(it) {
+  let qty = 1, sel = 0;
+  const draw = () => {
+    const v = it.variants[sel];
+    open(`<div class="top"><h3>${it.name}</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+    ${it.kcal ? `<span class="kcal" style="font-size:13px">${num(it.kcal)} سعرة</span>` : ""}
+    ${it.variants.map((x, i) => `<label class="opt"><input type="radio" name="v" value="${i}" ${i === sel ? "checked" : ""}><span>${x.label}</span><span>${money(x.price)}</span></label>`).join("")}
+    <div class="top" style="margin-top:16px"><b>الكمية</b><div class="qty"><button id="m" aria-label="إنقاص">−</button><span>${num(qty)}</span><button id="p" aria-label="زيادة">+</button></div></div>
+    <button class="cta" id="addv">أضف للسلة — ${money(v.price * qty)}</button>`);
+    $("sheet").querySelectorAll("input[name=v]").forEach(r => r.onchange = () => { sel = +r.value; draw(); });
+    $("m").onclick = () => { qty = Math.max(1, qty - 1); draw(); };
+    $("p").onclick = () => { qty++; draw(); };
+    $("addv").onclick = () => { addToCart(it, v, qty); close(); flash(); };
+  };
+  draw();
+}
+
+/* نافذة السلة */
+$("barBtn").onclick = openCart;
+function openCart() {
+  if (!cart.length) { open(`<div class="top"><h3>سلة الطلبات</h3><button class="x" data-close aria-label="إغلاق">×</button></div><p class="empty">السلة فارغة. اختر أصنافك من القائمة.</p>`); return; }
+  const d = discAmt();
+  open(`<div class="top"><h3>سلة الطلبات</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  ${cart.map((l, i) => `<div class="ci"><div class="info"><div class="nm">${l.name}</div>${l.variant ? `<small>${l.variant}</small>` : ""}<small>${money(l.price * l.qty)}</small></div>
+    <div class="qty"><button data-q="${i}" data-d="-1" aria-label="إنقاص">−</button><span>${num(l.qty)}</span><button data-q="${i}" data-d="1" aria-label="زيادة">+</button></div></div>`).join("")}
+  <div class="seg" role="radiogroup" aria-label="نوع الطلب">${C.orderTypes.map((t, i) => `<label><input type="radio" name="ot" value="${i}" ${i === orderType ? "checked" : ""}>${t}</label>`).join("")}</div>
+  <label class="f">كود الخصم (اختياري)<div class="row"><input id="code" value="${discount.code}" placeholder="مثال: M10" autocomplete="off" style="text-transform:uppercase"><button id="apply">تطبيق</button></div></label>
+  <div class="msg ${discount.pct ? "ok" : ""}" id="cmsg">${discount.pct ? `تم تطبيق خصم ${num(discount.pct)}%` : ""}</div>
+  <label class="f">ملاحظات على الطلب<textarea id="notes" rows="2" placeholder="مثال: زيادة دقوس / بدون زبيب / تقطيع الدجاج">${notes}</textarea></label>
+  <div class="tot"><div><span>المجموع</span><span>${money(subtotal())}</span></div>${d ? `<div class="ok"><span>الخصم</span><span>− ${money(d)}</span></div>` : ""}<div class="grand"><span>الإجمالي</span><span>${money(total())}</span></div></div>
+  <button class="cta wa" id="send">إرسال الطلب عبر واتساب</button>`);
+  const sh = $("sheet");
+  sh.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+    notes = $("notes").value; const l = cart[+b.dataset.q]; l.qty += +b.dataset.d;
+    if (l.qty < 1) cart.splice(+b.dataset.q, 1);
+    refresh(); cart.length ? openCart() : close();
+  });
+  sh.querySelectorAll("input[name=ot]").forEach(r => r.onchange = () => orderType = +r.value);
+  $("apply").onclick = () => {
+    notes = $("notes").value;
+    const c = $("code").value.trim().toUpperCase();
+    if (!c) { discount = { code: "", pct: 0 }; refresh(); openCart(); return; }
+    if (C.discountCodes[c]) { discount = { code: c, pct: C.discountCodes[c] }; refresh(); openCart(); }
+    else { discount = { code: "", pct: 0 }; refresh(); openCart(); $("cmsg").textContent = "هذا الكود غير صحيح. تأكد منه وجرّب مرة أخرى."; $("cmsg").className = "msg bad"; }
+  };
+  $("send").onclick = () => { notes = $("notes").value.trim(); sendWA(); };
+}
+
+/* رسالة واتساب */
+function sendWA() {
+  const L = [`*طلب جديد — ${C.name}*`, `نوع الطلب: ${C.orderTypes[orderType]}`, "", "*الأصناف:*"];
+  cart.forEach(l => L.push(`• ${l.name}${l.variant ? " (" + l.variant + ")" : ""} × ${l.qty} = ${l.price * l.qty} ${cur}`));
+  L.push("", `المجموع: ${subtotal()} ${cur}`);
+  if (discount.pct) L.push(`الخصم (${discount.code} - ${discount.pct}%): -${discAmt()} ${cur}`);
+  L.push(`*الإجمالي: ${total()} ${cur}*`);
+  if (notes) L.push("", `ملاحظات: ${notes}`);
+  window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(L.join("\n"))}`, "_blank");
+}
+</script>
+</body>
+</html>
